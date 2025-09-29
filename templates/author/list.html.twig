@@ -1,0 +1,39 @@
+<body style="background-color: beige;" >
+<h1 style="text-align: center;">Liste des auteurs</h1>
+<br><br>
+ {% set total_books = 0 %}
+{% if authors is defined and authors is not empty %}
+<table border="1" cellpadding="10" cellspacing="0" style="border-collapse: collapse; width: 80%; text-align: center;">
+    <thead style="background-color: #f2f2f2;">
+        <tr>
+            <th>ID</th>
+            <th>Photo</th>
+            <th>Nom</th>
+            <th>Email</th>
+            <th>Nombre de livres</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for author in authors %}
+            <tr>
+                <td>{{ author.id }}</td>
+                <td><img src="{{ author.picture }}" alt="{{ author.username }}" width="80"></td>
+                <td>{{ author.username|upper}}</td>
+                <td>{{ author.email }}</td>
+                <td>{{ author.nb_books }}</td>
+                <!--détail auteur-->
+                <td>
+                 <a href="{{ path('author_details', {id: author.id}) }}">Détails</a>
+                </td>
+            </tr>
+         {% set total_books = total_books + author.nb_books %}
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+    <p style="color: red;"> Aucun auteur trouvé.</p>
+{% endif %}
+<p><strong>Nombre d'auteurs :</strong> {{ authors|length }}</p>
+<p><strong>Total des livres :</strong> {{ total_books }}</p>
+</body>
